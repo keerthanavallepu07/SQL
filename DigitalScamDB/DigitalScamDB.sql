@@ -2835,3 +2835,3198 @@ select * from case_relation;
 select * from [transaction];
 select * from recovery;
 
+
+
+--1.
+select Location_ID, State, City, Location_Type
+from Location
+where Is_Active = 1
+order by State, City;
+
+--2.
+select Location_ID, State, City, Area_Name, Cyber_Police_Station
+from Location
+where Is_High_Risk_Zone = 1
+order by State, City;
+
+--3.
+select Location_ID, State, District, City, Area_Name
+from Location
+where Location_Type = 'Rural'
+order by State, City;
+
+--4.
+select Location_ID, State, City, Is_High_Risk_Zone
+from Location
+where State in ('Telangana', 'Andhra Pradesh', 'Karnataka')
+order by State, City;
+
+--5.
+select Location_ID, City, Area_Name, Pincode
+from Location
+where Pincode like '5000%'
+order by Pincode;
+
+--6.
+select Status_ID, Status_Name, Stage_Order
+from Case_Status
+where Is_Active = 1
+  and Is_Closed_State = 0
+order by Stage_Order;
+
+--7.
+select Status_ID, Status_Name, Stage_Order
+from Case_Status
+where Stage_Order between 1 and 10
+order by Stage_Order;
+
+--8.
+select Scam_Type_ID, Type_Name, Category, Risk_Level, Avg_Loss_Estimate
+from Scam_Type
+where Risk_Level in ('High', 'Critical')
+order by Risk_Level, Avg_Loss_Estimate desc;
+
+--9.
+select Report_ID, Report_Number, Report_Date
+from Report
+where Is_Duplicate = 1;
+
+--10.
+select Case_ID, Case_Number, Amount_Lost, Currency
+from Fraud_Case
+where Is_Cross_Border = 1;
+
+--11.
+select Case_ID, Case_Number, Amount_Lost, Currency
+from Fraud_Case
+where Amount_Lost > 50000;
+
+--12.
+select Case_ID, Case_Number, Amount_Lost
+from Fraud_Case
+where Amount_Lost between 10000 and 50000;
+
+--13.
+select Case_ID, Case_Number, Registered_On
+from Fraud_Case
+where Closed_On is null;
+
+--14.
+select Case_ID, Case_Number, Closed_On
+from Fraud_Case
+where Closed_On is not null;
+
+--15.
+select Report_ID, Report_Number, Priority, Status
+from Report
+where Priority = 'High';
+
+--16.
+select Risk_ID, Case_ID, Score, Risk_Level
+from Risk_Score
+where Risk_Level in ('High', 'Critical');
+
+--17.
+select Risk_ID, Case_ID, Score, Risk_Level
+from Risk_Score
+where Risk_Level not in ('Low');
+
+--18.
+select Scam_Type_ID, Type_Name
+from Scam_Type
+where Type_Name like '%fraud%';
+
+--19.
+select Indicator_ID, Indicator_Value, Description
+from Scam_Indicator
+where Indicator_Value like '%upi%';
+
+--20.
+select Indicator_ID, Indicator_Value, Risk_Weight
+from Scam_Indicator
+where Is_Blacklisted = 1;
+
+--21.
+select Case_ID, Case_Number, Amount_Lost
+from Fraud_Case
+order by Amount_Lost desc;
+
+--22.
+select Report_ID, Report_Number, Report_Date
+from Report
+order by Report_Date desc;
+
+--23.
+select Location_ID, City, District, State
+from Location
+order by City asc;
+
+--24.
+select Risk_ID, Case_ID, Score, Risk_Level
+from Risk_Score
+order by Score desc;
+
+--25.
+select top (5) Case_ID, Case_Number, Amount_Lost
+from Fraud_Case
+order by Amount_Lost desc;
+
+--26.
+select Method_ID, Method_Name, Medium
+from Scam_Method
+where Uses_Social_Engineering = 1;
+
+--27.
+select Method_ID, Method_Name, Detection_Difficulty
+from Scam_Method
+where Uses_Malware = 1;
+
+--28.
+select Indicator_Type_ID, Type_Name, Default_Risk_Weight
+from Indicator_Type
+where Is_Searchable = 1;
+
+--29.
+select Account_ID, Account_Type, Bank_Name, Risk_Level
+from Suspect_Account
+where Is_Mule_Account = 1;
+
+--30.
+select Account_ID, Account_Type, Bank_Name, Account_Status
+from Suspect_Account
+where Account_Status = 'Frozen';
+
+--31
+select Alert_ID, Case_ID, Alert_Type, Severity, Status
+from Alert
+where Status in ('New', 'Acknowledged');
+
+--32
+select Alert_ID, Case_ID, Title, Created_At
+from Alert
+where Severity = 'Critical';
+
+--33.
+select Evidence_ID, Case_ID, Evidence_Type, File_Name
+from Digital_Evidence
+where Is_Verified = 0;
+
+--34.
+select Evidence_ID, Case_ID, Evidence_Type, File_Size_KB
+from Digital_Evidence
+where Is_Confidential = 1;
+
+--35.
+select Risk_ID, Case_ID, Score, Risk_Level
+from Risk_Score
+where Is_Current = 1;
+
+--36.
+select Risk_ID, Case_ID, Score, Assessed_By
+from Risk_Score
+where Assessment_Type = 'Manual';
+
+--37.
+select Risk_ID, Case_ID, Score, Model_Version
+from Risk_Score
+where Assessment_Type = 'Auto';
+
+--38.
+select Investigation_ID, Case_ID, Next_Action, Next_Action_Date
+from Investigation
+where Next_Action_Date is not null;
+
+--39.
+select Investigation_ID, Case_ID, Officer_ID, Start_Date
+from Investigation
+where End_Date is null;
+
+--40.
+select Case_ID, Indicator_ID, Confidence_Pct
+from Case_Scam_Indicator
+where Is_Verified = 0;
+
+--41.
+select Case_ID, Method_ID, Confidence_Pct
+from Case_Scam_Method
+where Is_Primary_Method = 1;
+
+--42.
+select Case_ID, Account_ID, Role_In_Case
+from Case_Suspect_Account
+where Is_Primary = 1;
+
+--43.
+select Scammer_ID, Indicator_ID, Relationship_Type, Confidence_Pct
+from Scammer_Indicator
+where Is_Verified = 1;
+
+--44.
+select Case_ID, Indicator_ID, Confidence_Pct
+from Case_Scam_Indicator
+where Confidence_Pct >= 80;
+
+--45.
+select Account_ID, Account_Type, Bank_Name, Risk_Level
+from Suspect_Account
+where Risk_Level = 'High';
+
+--46.
+select Investigation_ID, Case_ID, Officer_ID, Status
+from Investigation
+where Investigation_Type = 'Cyber Forensic';
+
+--47.
+select Evidence_ID, Case_ID, File_Name, Collected_On
+from Digital_Evidence
+where Evidence_Type = 'Bank Statement';
+
+--48.
+select Transaction_ID, Case_ID, Amount, Transaction_Date
+from [Transaction]
+where Status = 'Failed';
+
+--49.
+select Transaction_ID, Case_ID, Amount, Frozen_On
+from [Transaction]
+where Status = 'On Hold';
+
+--50.
+select Recovery_ID, Case_ID, Recovered_Amount, Recovery_Date
+from Recovery
+where Status = 'Completed';
+
+--51.
+select count(*) as Total_Locations
+from Location;
+
+--52.
+select count(*) as Total_Scam_Types
+from Scam_Type;
+
+--53.
+select count(*) as Total_Cases
+from Fraud_Case;
+
+/*54*/
+select count(*) as Total_Indicators
+from Scam_Indicator;
+
+--55.
+select count(*) as Total_Indicators
+from Scam_Indicator;
+
+--56.
+select count(*) as Total_Suspect_Accounts
+from Suspect_Account;
+
+--57.
+select count(*) as Total_Investigations
+from Investigation;
+
+--58.
+select count(*) as Total_Evidence
+from Digital_Evidence;
+
+--59.
+select count(*) as Total_Alerts
+from Alert;
+
+--60.
+select count(*) as Total_Transactions
+from [Transaction];
+
+--61.
+select count(*) as Total_Recoveries
+from Recovery;
+
+--62.
+select Currency, sum(Amount_Lost) as Total_Reported_Loss
+from Fraud_Case
+group by Currency;
+
+--63
+select Currency, avg(Amount_Lost) as Average_Loss
+from Fraud_Case
+group by Currency;
+
+--64
+select Currency, max(Amount_Lost) as Highest_Loss
+from Fraud_Case
+group by Currency;
+
+--65
+select Currency, min(Amount_Lost) as Lowest_Loss
+from Fraud_Case
+group by Currency;
+
+--66
+select Currency, sum(Amount) as Total_Transaction_Value
+from [Transaction]
+group by Currency;
+
+--67
+select Currency, avg(Amount) as Average_Transaction
+from [Transaction]
+group by Currency;
+
+--68
+select Currency, max(Amount) as Largest_Transaction
+from [Transaction]
+group by Currency;
+
+--69
+select Currency, min(Amount) as Smallest_Transaction
+from [Transaction]
+group by Currency;
+
+--70
+select Currency, sum(Recovered_Amount) as Total_Recovered
+from Recovery
+group by Currency;
+
+--71
+select Currency, avg(Recovered_Amount) as Average_Recovery
+from Recovery
+group by Currency;
+
+--72
+select Currency, max(Recovered_Amount) as Maximum_Recovery
+from Recovery
+group by Currency;
+
+--73
+select Currency, min(Recovered_Amount) as Minimum_Recovery
+from Recovery
+group by Currency;
+
+--74
+select avg(Score) as Average_Current_Risk_Score
+from Risk_Score
+where Is_Current = 1;
+
+--75
+select max(Score) as Highest_Risk_Score
+from Risk_Score
+where Is_Current = 1;
+
+--76
+select min(Score) as Lowest_Risk_Score
+from Risk_Score
+where Is_Current = 1;
+
+--77
+select avg(cast(Risk_Weight as decimal(10,2))) as Average_Indicator_Weight
+from Scam_Indicator;
+
+--78
+select max(Risk_Weight) as Highest_Indicator_Weight
+from Scam_Indicator;
+
+--79
+select count(*) as Verified_Evidence_Count
+from Digital_Evidence
+where Is_Verified = 1;
+
+--80
+select count(*) as Confidential_Evidence_Count
+from Digital_Evidence
+where Is_Confidential = 1;
+
+--81
+select count(*) as Blacklisted_Indicator_Count
+from Scam_Indicator
+where Is_Blacklisted = 1;
+
+--82
+select count(*) as Suspicious_Indicator_Count
+from Scam_Indicator
+where Is_Suspicious = 1;
+
+--83
+select count(*) as Mule_Account_Count
+from Suspect_Account
+where Is_Mule_Account = 1;
+
+--84
+select count(*) as Frozen_Account_Count
+from Suspect_Account
+where Account_Status = 'Frozen';
+
+--85
+select count(*) as High_Severity_Alerts
+from Alert
+where Severity = 'High';
+
+--86
+select count(*) as Critical_Alerts
+from Alert
+where Severity = 'Critical';
+
+--87
+select count(*) as Unresolved_Alerts
+from Alert
+where Status in ('New', 'Acknowledged');
+
+--88
+select count(*) as Successful_Transactions
+from [Transaction]
+where Status = 'Success';
+
+--89
+select count(*) as Failed_Transactions
+from [Transaction]
+where Status = 'Failed';
+
+--90
+select count(*) as Reversed_Transactions
+from [Transaction]
+where Status = 'Reversed';
+
+--91
+select count(*) as Completed_Recoveries
+from Recovery
+where Status = 'Completed';
+
+--92
+select count(*) as Rejected_Recoveries
+from Recovery
+where Status = 'Rejected';
+
+--93
+select count(*) as Active_Officers
+from Officer
+where Is_Active = 1;
+
+--94
+select count(*) as Active_Victims
+from Victim
+where Is_Active = 1;
+
+--95
+select count(*) as Acknowledged_Reports
+from Report
+where Acknowledged_At is not null;
+
+--96
+select count(*) as Unacknowledged_Reports
+from Report
+where Acknowledged_At is null;
+
+--97
+select count(*) as Primary_Method_Links
+from Case_Scam_Method
+where Is_Primary_Method = 1;
+
+--98
+select count(*) as Verified_Case_Indicators
+from Case_Scam_Indicator
+where Is_Verified = 1;
+
+--99
+select count(*) as Verified_Scammer_Indicators
+from Scammer_Indicator
+where Is_Verified = 1;
+
+--100
+select avg(cast(File_Size_KB as decimal(12,2))) as Average_File_Size_KB
+from Digital_Evidence;
+
+--101
+select Status_ID, count(*) as Case_Count
+from Fraud_Case
+group by Status_ID;
+
+--102
+select Priority, count(*) as Report_Count
+from Report
+group by Priority;
+
+--103
+select Reported_Channel, count(*) as Report_Count
+from Report
+group by Reported_Channel;
+
+--104
+select Scam_Type_ID, count(*) as Case_Count
+from Fraud_Case
+group by Scam_Type_ID;
+
+--105
+select Location_ID, count(*) as Case_Count
+from Fraud_Case
+group by Location_ID;
+
+--106
+select Currency, count(*) as Case_Count
+from Fraud_Case
+group by Currency;
+
+--107
+select Status, count(*) as Transaction_Count
+from [Transaction]
+group by Status;
+
+--108
+select Status, Currency, sum(Amount) as Total_Amount
+from [Transaction]
+group by Status, Currency;
+
+--109
+select Payment_Method_ID, count(*) as Transaction_Count
+from [Transaction]
+group by Payment_Method_ID;
+
+--110
+select Recovery_Method, count(*) as Recovery_Count
+from Recovery
+group by Recovery_Method;
+
+--111
+select Recovery_Method, Currency, sum(Recovered_Amount) as Total_Recovered
+from Recovery
+group by Recovery_Method, Currency;
+
+--112
+select Status, count(*) as Recovery_Count
+from Recovery
+group by Status;
+
+--113
+select Severity, count(*) as Alert_Count
+from Alert
+group by Severity;
+
+--114
+select Status, count(*) as Alert_Count
+from Alert
+group by Status;
+
+--115
+select Alert_Type, count(*) as Alert_Count
+from Alert
+group by Alert_Type;
+
+--116
+select Risk_Level, avg(Score) as Average_Score
+from Risk_Score
+group by Risk_Level;
+
+--117
+select Model_Version, count(*) as Assessment_Count
+from Risk_Score
+group by Model_Version;
+
+--118
+select Assessment_Type, count(*) as Assessment_Count
+from Risk_Score
+group by Assessment_Type;
+
+--119
+select Status, count(*) as Investigation_Count
+from Investigation
+group by Status;
+
+--120
+select Investigation_Type, count(*) as Investigation_Count
+from Investigation
+group by Investigation_Type;
+
+--121
+select Priority, count(*) as Investigation_Count
+from Investigation
+group by Priority;
+
+--122
+select Evidence_Type, count(*) as Evidence_Count
+from Digital_Evidence
+group by Evidence_Type;
+
+--123
+select Evidence_Type, sum(File_Size_KB) as Total_Size_KB
+from Digital_Evidence
+group by Evidence_Type;
+
+--124
+select Is_Suspicious, count(*) as Indicator_Count
+from Scam_Indicator
+group by Is_Suspicious;
+
+--125
+select Is_Blacklisted, count(*) as Indicator_Count
+from Scam_Indicator
+group by Is_Blacklisted;
+
+--126
+select Found_In, avg(Confidence_Pct) as Average_Confidence
+from Case_Scam_Indicator
+group by Found_In;
+
+--127
+select Method_ID, count(*) as Linked_Case_Count
+from Case_Scam_Method
+group by Method_ID;
+
+--128
+select Account_ID, count(*) as Linked_Case_Count
+from Case_Suspect_Account
+group by Account_ID;
+
+--129
+select Indicator_ID, count(*) as Linked_Case_Count
+from Case_Scam_Indicator
+group by Indicator_ID;
+
+--130
+select Scammer_ID, count(*) as Indicator_Count
+from Scammer_Indicator
+group by Scammer_ID;
+
+--131
+select Scam_Type_ID, count(*) as Case_Count
+from Fraud_Case
+group by Scam_Type_ID
+having count(*) > 3;
+
+--132
+select Location_ID, count(*) as Case_Count
+from Fraud_Case
+group by Location_ID
+having count(*) >= 2;
+
+--133
+select Payment_Method_ID, count(*) as Transaction_Count
+from [Transaction]
+group by Payment_Method_ID
+having count(*) > 1;
+
+--134
+select Account_ID, count(*) as Case_Count
+from Case_Suspect_Account
+group by Account_ID
+having count(*) > 1;
+
+--135
+select Indicator_ID, count(*) as Case_Count
+from Case_Scam_Indicator
+group by Indicator_ID
+having count(*) > 1;
+
+--136
+select Officer_ID, count(*) as Investigation_Count
+from Investigation
+group by Officer_ID
+having count(*) > 1;
+
+--137
+select Assigned_To, count(*) as Alert_Count
+from Alert
+where Assigned_To is not null
+group by Assigned_To
+having count(*) > 1;
+
+--138
+select Scam_Type_ID, avg(Amount_Lost) as Average_Loss
+from Fraud_Case
+group by Scam_Type_ID
+having avg(Amount_Lost) > 25000;
+
+--139
+select Scam_Type_ID, Currency, sum(Amount_Lost) as Total_Loss
+from Fraud_Case
+group by Scam_Type_ID, Currency
+having sum(Amount_Lost) > 50000;
+
+--140
+select To_Account_ID, count(*) as Transaction_Count
+from [Transaction]
+group by To_Account_ID
+having count(*) > 1;
+
+--141
+select To_Account_ID, Currency, sum(Amount) as Total_Received
+from [Transaction]
+group by To_Account_ID, Currency
+having sum(Amount) > 50000;
+
+--142
+select Method_ID, count(*) as Case_Count
+from Case_Scam_Method
+group by Method_ID
+having count(*) >= 3;
+
+--143
+select Scammer_ID, count(*) as Indicator_Count
+from Scammer_Indicator
+group by Scammer_ID
+having count(*) >= 2;
+
+--144
+select State, District, count(*) as Location_Count
+from Location
+group by State, District
+having count(*) > 1;
+
+--145
+select Department, count(*) as Officer_Count
+from Officer
+group by Department
+having count(*) > 1;
+
+--146
+select Recovery_Method, Currency, sum(Recovered_Amount) as Total_Recovered
+from Recovery
+group by Recovery_Method, Currency
+having sum(Recovered_Amount) > 5000;
+
+--147
+select Evidence_Type, avg(cast(File_Size_KB as decimal(12,2))) as Average_Size
+from Digital_Evidence
+group by Evidence_Type
+having avg(cast(File_Size_KB as decimal(12,2))) > 500;
+
+--148
+select Alert_Type, count(*) as Alert_Count
+from Alert
+group by Alert_Type
+having count(*) >= 5;
+
+--149
+select Risk_Level, avg(Score) as Average_Score
+from Risk_Score
+group by Risk_Level
+having avg(Score) > 50;
+
+--150
+select Status_ID, Priority, count(*) as Case_Count
+from Fraud_Case
+group by Status_ID, Priority;
+
+--151
+select fc.Case_ID, fc.Case_Number, st.Type_Name, fc.Amount_Lost
+from Fraud_Case fc
+inner join Scam_Type st on fc.Scam_Type_ID = st.Scam_Type_ID;
+
+--152
+select fc.Case_ID, fc.Case_Number, l.City, l.District, l.State
+from Fraud_Case fc
+inner join Location l on fc.Location_ID = l.Location_ID;
+
+--153
+select fc.Case_ID, fc.Case_Number, cs.Status_Name
+from Fraud_Case fc
+inner join Case_Status cs on fc.Status_ID = cs.Status_ID;
+
+--154
+select r.Report_ID, r.Report_Number, v.Full_Name, r.Report_Date
+from Report r
+inner join Victim v on r.Victim_ID = v.Victim_ID;
+
+--155
+select fc.Case_ID, fc.Case_Number, v.Full_Name, fc.Amount_Lost
+from Fraud_Case fc
+inner join Victim v on fc.Victim_ID = v.Victim_ID;
+
+--156
+select fc.Case_ID, fc.Case_Number, r.Report_Number, r.Report_Date
+from Fraud_Case fc
+inner join Report r on fc.Report_ID = r.Report_ID;
+
+--157
+select fc.Case_ID, fc.Case_Number, rs.Score, rs.Risk_Level
+from Fraud_Case fc
+inner join Risk_Score rs on fc.Case_ID = rs.Case_ID;
+
+--158
+select i.Investigation_ID, i.Case_ID, o.Full_Name, o.Designation
+from Investigation i
+inner join Officer o on i.Officer_ID = o.Officer_ID;
+
+--159
+select i.Investigation_ID, i.Case_ID, o.Full_Name, o.Designation
+from Investigation i
+inner join Officer o on i.Officer_ID = o.Officer_ID;
+
+--160
+select a.Alert_ID, a.Title, a.Severity, o.Full_Name
+from Alert a
+inner join Officer o on a.Assigned_To = o.Officer_ID;
+
+--161
+select a.Alert_ID, a.Alert_Type, a.Severity, fc.Case_Number
+from Alert a
+inner join Fraud_Case fc on a.Case_ID = fc.Case_ID;
+
+--162
+select de.Evidence_ID, de.Evidence_Type, de.File_Name, fc.Case_Number
+from Digital_Evidence de
+inner join Fraud_Case fc on de.Case_ID = fc.Case_ID;
+
+--163
+select t.Transaction_ID, t.Reference_No, t.Amount, fc.Case_Number
+from [Transaction] t
+inner join Fraud_Case fc on t.Case_ID = fc.Case_ID;
+
+--164
+select t.Transaction_ID, t.Amount, pm.Method_Name, pm.Provider
+from [Transaction] t
+inner join Payment_Method pm on t.Payment_Method_ID = pm.Payment_Method_ID;
+
+--165
+select t.Transaction_ID, t.Amount, sa.Account_ID, sa.Bank_Name, sa.Account_Status
+from [Transaction] t
+inner join Suspect_Account sa on t.To_Account_ID = sa.Account_ID;
+
+--166
+select r.Recovery_ID, r.Recovered_Amount, r.Recovery_Method, fc.Case_Number
+from Recovery r
+inner join Fraud_Case fc on r.Case_ID = fc.Case_ID;
+
+--167
+select r.Recovery_ID, r.Recovered_Amount, o.Full_Name
+from Recovery r
+inner join Officer o on r.Approved_By = o.Officer_ID;
+
+--168
+select csm.Case_ID, sm.Method_Name, csm.Is_Primary_Method, csm.Confidence_Pct
+from Case_Scam_Method csm
+inner join Scam_Method sm on csm.Method_ID = sm.Method_ID;
+
+--169
+select csi.Case_ID, si.Indicator_Value, csi.Found_In, csi.Confidence_Pct
+from Case_Scam_Indicator csi
+inner join Scam_Indicator si on csi.Indicator_ID = si.Indicator_ID;
+
+--170
+select csa.Case_ID, sa.Account_ID, sa.Bank_Name, csa.Role_In_Case
+from Case_Suspect_Account csa
+inner join Suspect_Account sa on csa.Account_ID = sa.Account_ID;
+
+--171
+select sci.Scammer_ID, si.Indicator_Value, sci.Relationship_Type, sci.Confidence_Pct
+from Scammer_Indicator sci
+inner join Scam_Indicator si on sci.Indicator_ID = si.Indicator_ID;
+
+--172
+select sa.Account_ID, sa.Account_Type, sa.Bank_Name, sp.Alias_Name
+from Suspect_Account sa
+inner join Scammer_Profile sp on sa.Scammer_ID = sp.Scammer_ID;
+
+--173
+select Scam_Type_ID, Type_Name, Category, Typical_Channel, Typical_Target_Group
+from Scam_Type;
+
+--174
+select pm.Payment_Method_ID, pm.Method_Name, count(t.Transaction_ID) as Transaction_Count
+from Payment_Method pm
+left join [Transaction] t on pm.Payment_Method_ID = t.Payment_Method_ID
+group by pm.Payment_Method_ID, pm.Method_Name;
+
+--175
+select l.Location_ID, l.City, count(fc.Case_ID) as Case_Count
+from Location l
+left join Fraud_Case fc on l.Location_ID = fc.Location_ID
+group by l.Location_ID, l.City;
+
+--176
+select st.Scam_Type_ID, st.Type_Name, count(fc.Case_ID) as Case_Count
+from Scam_Type st
+left join Fraud_Case fc on st.Scam_Type_ID = fc.Scam_Type_ID
+group by st.Scam_Type_ID, st.Type_Name;
+
+--177
+select v.Victim_ID, v.Full_Name, count(r.Report_ID) as Report_Count
+from Victim v
+left join Report r on v.Victim_ID = r.Victim_ID
+group by v.Victim_ID, v.Full_Name;
+
+--178
+select o.Officer_ID, o.Full_Name, count(i.Investigation_ID) as Investigation_Count
+from Officer o
+left join Investigation i on o.Officer_ID = i.Officer_ID
+group by o.Officer_ID, o.Full_Name;
+
+--179
+select o.Officer_ID, o.Full_Name, count(a.Alert_ID) as Alert_Count
+from Officer o
+left join Alert a on o.Officer_ID = a.Assigned_To
+group by o.Officer_ID, o.Full_Name;
+
+--180
+select fc.Case_ID, fc.Case_Number, count(de.Evidence_ID) as Evidence_Count
+from Fraud_Case fc
+left join Digital_Evidence de on fc.Case_ID = de.Case_ID
+group by fc.Case_ID, fc.Case_Number;
+
+--181
+select fc.Case_ID, fc.Case_Number, count(t.Transaction_ID) as Transaction_Count
+from Fraud_Case fc
+left join [Transaction] t on fc.Case_ID = t.Case_ID
+group by fc.Case_ID, fc.Case_Number;
+
+--182
+select fc.Case_ID, fc.Case_Number, coalesce(sum(r.Recovered_Amount), 0) as Recovered_Total
+from Fraud_Case fc
+left join Recovery r on fc.Case_ID = r.Case_ID
+group by fc.Case_ID, fc.Case_Number;
+
+--183
+select fc.Case_Number, st.Type_Name, l.City, l.District, fc.Amount_Lost
+from Fraud_Case fc
+join Scam_Type st on fc.Scam_Type_ID = st.Scam_Type_ID
+join Location l on fc.Location_ID = l.Location_ID;
+
+--184
+select fc.Case_Number, v.Full_Name, r.Report_Number, fc.Amount_Lost
+from Fraud_Case fc
+join Victim v on fc.Victim_ID = v.Victim_ID
+join Report r on fc.Report_ID = r.Report_ID;
+
+--185
+select fc.Case_Number, cs.Status_Name, st.Type_Name, fc.Priority
+from Fraud_Case fc
+join Case_Status cs on fc.Status_ID = cs.Status_ID
+join Scam_Type st on fc.Scam_Type_ID = st.Scam_Type_ID;
+
+--186
+select t.Transaction_ID, t.Amount, sa.Bank_Name, pm.Method_Name
+from [Transaction] t
+join Suspect_Account sa on t.To_Account_ID = sa.Account_ID
+join Payment_Method pm on t.Payment_Method_ID = pm.Payment_Method_ID;
+
+--187
+select i.Investigation_ID, fc.Case_Number, o.Full_Name, i.Status
+from Investigation i
+join Fraud_Case fc on i.Case_ID = fc.Case_ID
+join Officer o on i.Officer_ID = o.Officer_ID;
+
+--188
+select a.Alert_ID, fc.Case_Number, a.Severity, o.Full_Name
+from Alert a
+join Fraud_Case fc on a.Case_ID = fc.Case_ID
+left join Officer o on a.Assigned_To = o.Officer_ID;
+
+--189
+select de.Evidence_ID, fc.Case_Number, de.File_Name, o.Full_Name
+from Digital_Evidence de
+join Fraud_Case fc on de.Case_ID = fc.Case_ID
+join Officer o on de.Uploaded_By = o.Officer_ID;
+
+--190
+select r.Recovery_ID, fc.Case_Number, t.Reference_No, r.Recovered_Amount
+from Recovery r
+join Fraud_Case fc on r.Case_ID = fc.Case_ID
+left join [Transaction] t on r.Transaction_ID = t.Transaction_ID;
+
+--191
+select csm.Case_ID, sm.Method_Name, o.Full_Name, csm.Confidence_Pct
+from Case_Scam_Method csm
+join Scam_Method sm on csm.Method_ID = sm.Method_ID
+left join Officer o on csm.Identified_By = o.Officer_ID;
+
+--192
+select csi.Case_ID, si.Indicator_Value, o.Full_Name, csi.Confidence_Pct
+from Case_Scam_Indicator csi
+join Scam_Indicator si on csi.Indicator_ID = si.Indicator_ID
+left join Officer o on csi.Added_By = o.Officer_ID;
+
+--193
+select sa.Account_ID, sa.Bank_Name, sa.Account_Status, o.Full_Name as Frozen_By_Officer
+from Suspect_Account sa
+left join Officer o on sa.Frozen_By = o.Officer_ID;
+
+--194
+select si.Indicator_ID, si.Indicator_Value, it.Type_Name, si.Risk_Weight
+from Scam_Indicator si
+join Indicator_Type it on si.Indicator_Type_ID = it.Indicator_Type_ID;
+
+--195
+select sp.Scammer_ID, sp.Alias_Name, l.City, l.District
+from Scammer_Profile sp
+left join Location l on sp.Operating_Location_ID = l.Location_ID;
+
+--196
+select pm.Method_Name, t.Currency, sum(t.Amount) as Total_Amount
+from Payment_Method pm
+join [Transaction] t on pm.Payment_Method_ID = t.Payment_Method_ID
+group by pm.Method_Name, t.Currency;
+
+--197
+select st.Type_Name, fc.Currency, sum(fc.Amount_Lost) as Total_Loss
+from Scam_Type st
+join Fraud_Case fc on st.Scam_Type_ID = fc.Scam_Type_ID
+group by st.Type_Name, fc.Currency;
+
+--198
+select l.State, l.District, count(fc.Case_ID) as Case_Count
+from Location l
+left join Fraud_Case fc on l.Location_ID = fc.Location_ID
+group by l.State, l.District;
+
+--199
+select st.Type_Name, fc.Currency, avg(fc.Amount_Lost) as Average_Loss
+from Scam_Type st
+join Fraud_Case fc on st.Scam_Type_ID = fc.Scam_Type_ID
+group by st.Type_Name, fc.Currency;
+
+--200
+select fc.Case_Number, rs.Score, rs.Risk_Level, rs.Assessment_Date
+from Fraud_Case fc
+join Risk_Score rs on fc.Case_ID = rs.Case_ID
+where rs.Is_Current = 1;
+
+--201
+select fc.Case_Number, l.City, l.District, rs.Score, rs.Risk_Level
+from Fraud_Case fc
+join Risk_Score rs on fc.Case_ID = rs.Case_ID
+join Location l on fc.Location_ID = l.Location_ID
+where rs.Is_Current = 1 and rs.Risk_Level in ('High', 'Critical');
+
+--202
+select de.Evidence_ID, de.File_Name, o.Full_Name, de.Verified_At
+from Digital_Evidence de
+join Officer o on de.Uploaded_By = o.Officer_ID
+where de.Is_Verified = 1;
+
+--203
+select csi.Case_ID, si.Indicator_Value, si.Is_Blacklisted
+from Case_Scam_Indicator csi
+join Scam_Indicator si on csi.Indicator_ID = si.Indicator_ID
+where si.Is_Blacklisted = 1;
+
+--204
+select t.Transaction_ID, t.Case_ID, t.Amount, sa.Bank_Name, sa.Account_Status
+from [Transaction] t
+join Suspect_Account sa on t.To_Account_ID = sa.Account_ID
+where sa.Account_Status = 'Frozen';
+
+--205
+select r.Recovery_ID, fc.Case_Number, r.Recovery_Method, o.Full_Name
+from Recovery r
+join Fraud_Case fc on r.Case_ID = fc.Case_ID
+left join Officer o on r.Approved_By = o.Officer_ID;
+
+--206
+select i.Investigation_ID, a.Full_Name as Investigating_Officer,
+       b.Full_Name as Escalation_Officer
+from Investigation i
+join Officer a on i.Officer_ID = a.Officer_ID
+left join Officer b on i.Escalated_To = b.Officer_ID;
+
+--207
+select r.Report_Number, r.Report_Date, o.Full_Name as Acknowledged_By
+from Report r
+left join Officer o on r.Acknowledged_By = o.Officer_ID;
+
+--208
+select fc.Case_Number, sm.Method_Name, csm.Confidence_Pct
+from Fraud_Case fc
+join Case_Scam_Method csm on fc.Case_ID = csm.Case_ID
+join Scam_Method sm on csm.Method_ID = sm.Method_ID
+where csm.Is_Primary_Method = 1;
+
+--209
+select fc.Case_Number, sa.Account_ID, sa.Bank_Name, csa.Role_In_Case
+from Fraud_Case fc
+join Case_Suspect_Account csa on fc.Case_ID = csa.Case_ID
+join Suspect_Account sa on csa.Account_ID = sa.Account_ID;
+
+--210
+select ct.Timeline_ID, fc.Case_Number, ct.Event_Type, ct.Event_Title, ct.Event_Type
+from Case_Timeline ct
+join Fraud_Case fc on ct.Case_ID = fc.Case_ID;
+
+--211
+select cr.Relation_ID, a.Case_Number as Case_A, b.Case_Number as Case_B,
+       cr.Relation_Type, cr.Similarity_Score
+from Case_Relation cr
+join Fraud_Case a on cr.Case_A_ID = a.Case_ID
+join Fraud_Case b on cr.Case_B_ID = b.Case_ID;
+
+--212
+select cr.Case_A_ID, cr.Case_B_ID, si.Indicator_Value, cr.Similarity_Score
+from Case_Relation cr
+join Scam_Indicator si on cr.Common_Indicator_ID = si.Indicator_ID
+where cr.Relation_Type = 'Same Indicator';
+
+--213
+select cr.Case_A_ID, cr.Case_B_ID, sa.Bank_Name, cr.Similarity_Score
+from Case_Relation cr
+join Suspect_Account sa on cr.Common_Account_ID = sa.Account_ID
+where cr.Relation_Type = 'Same Account';
+
+--214
+select cr.Relation_ID, cr.Relation_Type, cr.Is_Verified, o.Full_Name
+from Case_Relation cr
+left join Officer o on cr.Verified_By = o.Officer_ID;
+
+--215
+select sa.Account_ID, sa.Bank_Name, sa.Account_Type, pm.Method_Name, pm.Provider
+from Suspect_Account sa
+join Payment_Method pm on sa.Payment_Method_ID = pm.Payment_Method_ID;
+
+--216
+select sp.Alias_Name, si.Indicator_Value, sci.Is_Verified, sci.Confidence_Pct
+from Scammer_Profile sp
+join Scammer_Indicator sci on sp.Scammer_ID = sci.Scammer_ID
+join Scam_Indicator si on sci.Indicator_ID = si.Indicator_ID;
+
+--217
+select v.Full_Name, fc.Case_Number, l.City, l.District
+from Victim v
+join Fraud_Case fc on v.Victim_ID = fc.Victim_ID
+join Location l on fc.Location_ID = l.Location_ID;
+
+--218
+select distinct st.Type_Name, sm.Method_Name
+from Fraud_Case fc
+join Scam_Type st on fc.Scam_Type_ID = st.Scam_Type_ID
+join Case_Scam_Method csm on fc.Case_ID = csm.Case_ID
+join Scam_Method sm on csm.Method_ID = sm.Method_ID;
+
+--219
+select fc.Case_Number, a.Alert_Type, a.Severity, rs.Score, rs.Risk_Level
+from Fraud_Case fc
+join Alert a on fc.Case_ID = a.Case_ID
+join Risk_Score rs on fc.Case_ID = rs.Case_ID
+where rs.Is_Current = 1;
+
+--220
+select t.Transaction_ID, t.Reference_No, t.Amount, r.Recovered_Amount, r.Status
+from [Transaction] t
+left join Recovery r on t.Transaction_ID = r.Transaction_ID;
+
+--221
+select Case_ID, Case_Number, Amount_Lost
+from Fraud_Case
+where Amount_Lost > (select avg(Amount_Lost) from Fraud_Case);
+
+--222
+select Transaction_ID, Case_ID, Amount
+from [Transaction]
+where Amount > (select avg(Amount) from [Transaction]);
+
+--223
+select Case_ID, Case_Number, Amount_Lost
+from Fraud_Case
+where Amount_Lost = (select max(Amount_Lost) from Fraud_Case);
+
+--224
+select Risk_ID, Case_ID, Score
+from Risk_Score
+where Score = (select max(Score) from Risk_Score);
+
+--225
+select Transaction_ID, Reference_No, Amount
+from [Transaction]
+where Amount = (select max(Amount) from [Transaction]);
+
+--226
+select Recovery_ID, Case_ID, Recovered_Amount
+from Recovery
+where Recovered_Amount > (select avg(Recovered_Amount) from Recovery);
+
+--227
+select fc.Case_ID, fc.Case_Number
+from Fraud_Case fc
+where exists (
+    select 1
+    from Risk_Score rs
+    where rs.Case_ID = fc.Case_ID
+      and rs.Is_Current = 1
+      and rs.Risk_Level = 'Critical'
+);
+
+--228
+select fc.Case_ID, fc.Case_Number
+from Fraud_Case fc
+where not exists (
+    select 1
+    from Digital_Evidence de
+    where de.Case_ID = fc.Case_ID
+);
+
+--229
+select fc.Case_ID, fc.Case_Number
+from Fraud_Case fc
+where not exists (
+    select 1
+    from [Transaction] t
+    where t.Case_ID = fc.Case_ID
+);
+
+--230
+select fc.Case_ID, fc.Case_Number
+from Fraud_Case fc
+where not exists (
+    select 1
+    from Recovery r
+    where r.Case_ID = fc.Case_ID
+);
+
+--231
+select fc.Case_ID, fc.Case_Number
+from Fraud_Case fc
+where exists (
+    select 1 from Alert a
+    where a.Case_ID = fc.Case_ID
+);
+
+--232
+select fc.Case_ID, fc.Case_Number
+from Fraud_Case fc
+where not exists (
+    select 1 from Alert a
+    where a.Case_ID = fc.Case_ID
+);
+
+--233
+select v.Victim_ID, v.Full_Name
+from Victim v
+where exists (
+    select 1 from Report r
+    where r.Victim_ID = v.Victim_ID
+);
+
+--234
+select v.Victim_ID, v.Full_Name
+from Victim v
+where not exists (
+    select 1 from Report r
+    where r.Victim_ID = v.Victim_ID
+);
+
+--235
+select l.Location_ID, l.City, l.District
+from Location l
+where exists (
+    select 1 from Fraud_Case fc
+    where fc.Location_ID = l.Location_ID
+);
+
+--236
+select l.Location_ID, l.City, l.District
+from Location l
+where not exists (
+    select 1 from Fraud_Case fc
+    where fc.Location_ID = l.Location_ID
+);
+
+--237
+select sa.Account_ID, sa.Bank_Name, sa.Account_Type
+from Suspect_Account sa
+where exists (
+    select 1 from [Transaction] t
+    where t.To_Account_ID = sa.Account_ID
+);
+
+--238
+select sa.Account_ID, sa.Bank_Name, sa.Account_Type
+from Suspect_Account sa
+where not exists (
+    select 1 from [Transaction] t
+    where t.To_Account_ID = sa.Account_ID
+);
+
+--239
+select sm.Method_ID, sm.Method_Name
+from Scam_Method sm
+where exists (
+    select 1 from Case_Scam_Method csm
+    where csm.Method_ID = sm.Method_ID
+);
+
+--240
+select sm.Method_ID, sm.Method_Name
+from Scam_Method sm
+where not exists (
+    select 1 from Case_Scam_Method csm
+    where csm.Method_ID = sm.Method_ID
+);
+
+--241
+select si.Indicator_ID, si.Indicator_Value
+from Scam_Indicator si
+where exists (
+    select 1 from Case_Scam_Indicator csi
+    where csi.Indicator_ID = si.Indicator_ID
+);
+
+--242
+select si.Indicator_ID, si.Indicator_Value
+from Scam_Indicator si
+where not exists (
+    select 1 from Case_Scam_Indicator csi
+    where csi.Indicator_ID = si.Indicator_ID
+);
+
+--243
+select sp.Scammer_ID, sp.Alias_Name
+from Scammer_Profile sp
+where exists (
+    select 1 from Suspect_Account sa
+    where sa.Scammer_ID = sp.Scammer_ID
+);
+
+--244
+select sp.Scammer_ID, sp.Alias_Name
+from Scammer_Profile sp
+where not exists (
+    select 1 from Suspect_Account sa
+    where sa.Scammer_ID = sp.Scammer_ID
+);
+
+--245
+select o.Officer_ID, o.Full_Name
+from Officer o
+where exists (
+    select 1 from Investigation i
+    where i.Officer_ID = o.Officer_ID
+);
+
+--246
+select o.Officer_ID, o.Full_Name
+from Officer o
+where not exists (
+    select 1 from Investigation i
+    where i.Officer_ID = o.Officer_ID
+);
+
+--247
+select pm.Payment_Method_ID, pm.Method_Name
+from Payment_Method pm
+where exists (
+    select 1 from [Transaction] t
+    where t.Payment_Method_ID = pm.Payment_Method_ID
+);
+
+--248
+select pm.Payment_Method_ID, pm.Method_Name
+from Payment_Method pm
+where not exists (
+    select 1 from [Transaction] t
+    where t.Payment_Method_ID = pm.Payment_Method_ID
+);
+
+--249
+select fc.Case_ID, fc.Case_Number
+from Fraud_Case fc
+where exists (
+    select 1 from Case_Scam_Indicator csi
+    where csi.Case_ID = fc.Case_ID
+      and csi.Is_Verified = 1
+);
+
+--250
+select fc.Case_ID, fc.Case_Number
+from Fraud_Case fc
+where exists (
+    select 1 from Case_Scam_Indicator csi
+    where csi.Case_ID = fc.Case_ID
+      and csi.Is_Verified = 0
+);
+
+--251
+select fc.Case_ID, fc.Case_Number, fc.Scam_Type_ID, fc.Amount_Lost
+from Fraud_Case fc
+where fc.Amount_Lost > (
+    select avg(f2.Amount_Lost)
+    from Fraud_Case f2
+    where f2.Scam_Type_ID = fc.Scam_Type_ID
+);
+
+--252
+select t.Transaction_ID, t.To_Account_ID, t.Amount
+from [Transaction] t
+where t.Amount > (
+    select avg(t2.Amount)
+    from [Transaction] t2
+    where t2.To_Account_ID = t.To_Account_ID
+);
+
+--253
+select fc.Case_ID, fc.Case_Number, fc.Scam_Type_ID, fc.Amount_Lost
+from Fraud_Case fc
+where fc.Amount_Lost = (
+    select max(f2.Amount_Lost)
+    from Fraud_Case f2
+    where f2.Scam_Type_ID = fc.Scam_Type_ID
+);
+
+--254
+select rs.Risk_ID, rs.Assessment_Type, rs.Score
+from Risk_Score rs
+where rs.Score = (
+    select max(r2.Score)
+    from Risk_Score r2
+    where r2.Assessment_Type = rs.Assessment_Type
+);
+
+--255
+select Case_ID, Score, Risk_Level
+from Risk_Score
+where Is_Current = 1
+  and Score > (
+      select avg(Score) from Risk_Score where Is_Current = 1
+  );
+
+  --256
+  select fc.Location_ID, count(*) as Case_Count
+from Fraud_Case fc
+group by fc.Location_ID
+having count(*) > (
+    select avg(x.Case_Count * 1.0)
+    from (
+        select count(*) as Case_Count
+        from Fraud_Case
+        group by Location_ID
+    ) x
+);
+
+--257
+select Officer_ID, count(*) as Investigation_Count
+from Investigation
+group by Officer_ID
+having count(*) > (
+    select avg(x.Investigation_Count * 1.0)
+    from (
+        select count(*) as Investigation_Count
+        from Investigation
+        group by Officer_ID
+    ) x
+);
+
+--258
+select To_Account_ID, sum(Amount) as Total_Received
+from [Transaction]
+group by To_Account_ID
+having sum(Amount) > (
+    select avg(x.Total_Received)
+    from (
+        select sum(Amount) as Total_Received
+        from [Transaction]
+        group by To_Account_ID
+    ) x
+);
+
+--259
+select Case_ID, Indicator_ID, Confidence_Pct
+from Case_Scam_Indicator
+where Confidence_Pct > (
+    select avg(Confidence_Pct) from Case_Scam_Indicator
+);
+
+--260
+select fc.Case_ID, fc.Case_Number
+from Fraud_Case fc
+where exists (
+    select 1 from Recovery r
+    where r.Case_ID = fc.Case_ID and r.Status = 'Completed'
+);
+
+--261
+select fc.Case_ID, fc.Case_Number
+from Fraud_Case fc
+where not exists (
+    select 1 from Recovery r
+    where r.Case_ID = fc.Case_ID and r.Status = 'Completed'
+);
+
+--262
+select fc.Case_ID, fc.Case_Number
+from Fraud_Case fc
+where exists (
+    select 1 from [Transaction] t
+    where t.Case_ID = fc.Case_ID and t.Status = 'Success'
+);
+
+--263
+select fc.Case_ID, fc.Case_Number
+from Fraud_Case fc
+where not exists (
+    select 1 from [Transaction] t
+    where t.Case_ID = fc.Case_ID and t.Status = 'Success'
+);
+
+--264
+select r.Report_ID, r.Report_Number
+from Report r
+where exists (
+    select 1 from Fraud_Case fc
+    where fc.Report_ID = r.Report_ID
+);
+
+--265
+select r.Report_ID, r.Report_Number
+from Report r
+where not exists (
+    select 1 from Fraud_Case fc
+    where fc.Report_ID = r.Report_ID
+);
+
+--266
+select fc.Case_ID, fc.Case_Number
+from Fraud_Case fc
+where exists (
+    select 1
+    from Case_Scam_Indicator csi
+    join Scam_Indicator si on si.Indicator_ID = csi.Indicator_ID
+    where csi.Case_ID = fc.Case_ID and si.Is_Blacklisted = 1
+);
+
+--267
+select fc.Case_ID, fc.Case_Number
+from Fraud_Case fc
+where exists (
+    select 1
+    from Case_Suspect_Account csa
+    join Suspect_Account sa on sa.Account_ID = csa.Account_ID
+    where csa.Case_ID = fc.Case_ID and sa.Is_Mule_Account = 1
+);
+
+--268
+select fc.Case_ID, fc.Case_Number
+from Fraud_Case fc
+where exists (
+    select 1 from Digital_Evidence de
+    where de.Case_ID = fc.Case_ID and de.Is_Confidential = 1
+);
+
+--269
+select fc.Case_ID, fc.Case_Number
+from Fraud_Case fc
+where exists (
+    select 1 from Investigation i
+    where i.Case_ID = fc.Case_ID and i.End_Date is null
+);
+
+--270
+select fc.Case_ID, fc.Case_Number
+from Fraud_Case fc
+where exists (
+    select 1 from Alert a
+    where a.Case_ID = fc.Case_ID and a.Severity = 'Critical'
+);
+
+--271
+select distinct csa.Case_ID
+from Case_Suspect_Account csa
+where exists (
+    select 1 from Suspect_Account sa
+    join Scammer_Indicator sci on sci.Scammer_ID = sa.Scammer_ID
+    where sa.Account_ID = csa.Account_ID
+      and sci.Confidence_Pct >= 80
+);
+
+--272
+select Scam_Type_ID, avg(Amount_Lost) as Average_Loss
+from Fraud_Case
+group by Scam_Type_ID
+having avg(Amount_Lost) > (select avg(Amount_Lost) from Fraud_Case);
+
+--273
+select Payment_Method_ID, count(*) as Txn_Count
+from [Transaction]
+group by Payment_Method_ID
+having count(*) > (
+    select avg(x.Txn_Count * 1.0)
+    from (
+        select count(*) as Txn_Count
+        from [Transaction]
+        group by Payment_Method_ID
+    ) x
+);
+
+--274
+select Recovery_ID, Case_ID, Recovered_Amount, Status
+from Recovery
+where Case_ID in (
+    select Case_ID from Fraud_Case where Amount_Lost > 50000
+);
+
+--275
+select Transaction_ID, Case_ID, Amount, Status
+from [Transaction]
+where Case_ID in (
+    select Case_ID from Risk_Score
+    where Is_Current = 1 and Risk_Level = 'Critical'
+);
+
+--276
+select Evidence_ID, Case_ID, Evidence_Type, File_Name
+from Digital_Evidence
+where Case_ID in (
+    select Case_ID from Investigation where Priority = 'High'
+);
+
+--277
+select Account_ID, Bank_Name, Account_Type
+from Suspect_Account
+where Account_ID in (
+    select Account_ID from Case_Suspect_Account
+    group by Account_ID
+    having count(*) > 1
+);
+
+--278
+select Indicator_ID, Indicator_Value
+from Scam_Indicator
+where Indicator_ID in (
+    select Indicator_ID from Case_Scam_Indicator
+    group by Indicator_ID
+    having count(*) > 1
+);
+
+--279
+select Officer_ID, Full_Name
+from Officer
+where Officer_ID in (
+    select Officer_ID from Investigation
+    group by Officer_ID
+    having count(*) > 1
+);
+
+--280
+select distinct v.Victim_ID, v.Full_Name
+from Victim v
+join Fraud_Case fc on fc.Victim_ID = v.Victim_ID
+where exists (
+    select 1 from Alert a where a.Case_ID = fc.Case_ID
+);
+
+--281
+with HighLossCases as (
+    select Case_ID, Case_Number, Amount_Lost
+    from Fraud_Case
+    where Amount_Lost > 50000
+)
+select * from HighLossCases;
+
+--282
+with CurrentRisk as (
+    select Case_ID, Score, Risk_Level
+    from Risk_Score
+    where Is_Current = 1
+)
+select * from CurrentRisk;
+
+--283
+with OpenAlerts as (
+    select Alert_ID, Case_ID, Severity, Status
+    from Alert
+    where Status in ('New', 'Acknowledged')
+)
+select * from OpenAlerts;
+
+--284
+with OpenInvestigations as (
+    select Investigation_ID, Case_ID, Officer_ID, Start_Date
+    from Investigation
+    where End_Date is null
+)
+select * from OpenInvestigations;
+
+--285
+with VerifiedLinks as (
+    select Case_ID, Indicator_ID, Confidence_Pct
+    from Case_Scam_Indicator
+    where Is_Verified = 1
+)
+select * from VerifiedLinks;
+
+--286
+with AccountTotals as (
+    select To_Account_ID, Currency, sum(Amount) as Total_Received
+    from [Transaction]
+    group by To_Account_ID, Currency
+)
+select * from AccountTotals;
+
+--287
+with TypeLoss as (
+    select Scam_Type_ID, Currency, sum(Amount_Lost) as Total_Loss
+    from Fraud_Case
+    group by Scam_Type_ID, Currency
+)
+select * from TypeLoss;
+
+--288
+with RecoveryTotals as (
+    select Case_ID, Currency, sum(Recovered_Amount) as Total_Recovered
+    from Recovery
+    group by Case_ID, Currency
+)
+select * from RecoveryTotals;
+
+--289
+with DistrictCases as (
+    select l.State, l.District, count(fc.Case_ID) as Case_Count
+    from Location l
+    left join Fraud_Case fc on fc.Location_ID = l.Location_ID
+    group by l.State, l.District
+)
+select * from DistrictCases;
+
+--290
+with OfficerWorkload as (
+    select Officer_ID, count(*) as Investigation_Count
+    from Investigation
+    group by Officer_ID
+)
+select * from OfficerWorkload;
+
+--291
+select Case_ID, Case_Number, Amount_Lost,
+       row_number() over (order by Amount_Lost desc) as Loss_Row
+from Fraud_Case;
+
+--292
+select Risk_ID, Case_ID, Score,
+       rank() over (order by Score desc) as Score_Rank
+from Risk_Score
+where Is_Current = 1;
+
+--293
+select Risk_ID, Case_ID, Score,
+       dense_rank() over (order by Score desc) as Dense_Score_Rank
+from Risk_Score
+where Is_Current = 1;
+
+--294
+select Case_ID, Scam_Type_ID, Amount_Lost,
+       rank() over (partition by Scam_Type_ID order by Amount_Lost desc) as Type_Loss_Rank
+from Fraud_Case;
+
+--295
+select Transaction_ID, To_Account_ID, Amount,
+       row_number() over (partition by To_Account_ID order by Amount desc) as Account_Txn_Rank
+from [Transaction];
+
+--296
+select Investigation_ID, Officer_ID, Start_Date,
+       row_number() over (partition by Officer_ID order by Start_Date desc) as Officer_Sequence
+from Investigation;
+
+--297
+select Transaction_ID, Transaction_Date, Amount,
+       sum(Amount) over (order by Transaction_Date, Transaction_ID) as Running_Amount
+from [Transaction];
+
+--298
+select Transaction_ID, Currency, Transaction_Date, Amount,
+       sum(Amount) over (
+           partition by Currency order by Transaction_Date, Transaction_ID
+       ) as Currency_Running_Total
+from [Transaction];
+
+--299
+select Case_ID, Registered_On,
+       count(*) over (order by Registered_On, Case_ID) as Running_Case_Count
+from Fraud_Case;
+
+--300
+select Case_ID, Amount_Lost,
+       avg(Amount_Lost) over () as Overall_Average_Loss
+from Fraud_Case;
+
+--301
+select Case_ID, Scam_Type_ID, Amount_Lost,
+       avg(Amount_Lost) over (partition by Scam_Type_ID) as Type_Average_Loss
+from Fraud_Case;
+
+--302
+select Transaction_ID, To_Account_ID, Amount,
+       max(Amount) over (partition by To_Account_ID) as Account_Max_Amount
+from [Transaction];
+
+--303
+select Transaction_ID, To_Account_ID, Amount,
+       min(Amount) over (partition by To_Account_ID) as Account_Min_Amount
+from [Transaction];
+
+--304
+select Transaction_ID, To_Account_ID, Amount,
+       count(*) over (partition by To_Account_ID) as Account_Txn_Count
+from [Transaction];
+
+--305
+select Transaction_ID, To_Account_ID, Transaction_Date, Amount,
+       lag(Amount) over (
+           partition by To_Account_ID order by Transaction_Date, Transaction_ID
+       ) as Previous_Amount
+from [Transaction];
+
+--306
+select Transaction_ID, To_Account_ID, Transaction_Date,
+       lead(Transaction_Date) over (
+           partition by To_Account_ID order by Transaction_Date, Transaction_ID
+       ) as Next_Transaction_Date
+from [Transaction];
+
+--307
+select Transaction_ID, To_Account_ID, Amount,
+       Amount - lag(Amount) over (
+           partition by To_Account_ID order by Transaction_Date, Transaction_ID
+       ) as Change_From_Previous
+from [Transaction];
+
+--308
+select Transaction_ID, Currency, Amount,
+       100.0 * Amount / nullif(sum(Amount) over (partition by Currency), 0) as Share_Percent
+from [Transaction];
+
+--309
+select Case_ID, Scam_Type_ID, Amount_Lost,
+       100.0 * Amount_Lost /
+       nullif(sum(Amount_Lost) over (partition by Scam_Type_ID), 0) as Type_Loss_Percent
+from Fraud_Case;
+
+--310
+with RankedTransactions as (
+    select *, row_number() over (
+        partition by To_Account_ID order by Transaction_Date, Transaction_ID
+    ) as rn
+    from [Transaction]
+)
+select Transaction_ID, To_Account_ID, Transaction_Date, Amount
+from RankedTransactions
+where rn = 1;
+
+--311
+with RankedTransactions as (
+    select *, row_number() over (
+        partition by To_Account_ID order by Transaction_Date desc, Transaction_ID desc
+    ) as rn
+    from [Transaction]
+)
+select Transaction_ID, To_Account_ID, Transaction_Date, Amount
+from RankedTransactions
+where rn = 1;
+
+--312
+with RankedCases as (
+    select *, row_number() over (
+        partition by Scam_Type_ID order by Amount_Lost desc, Case_ID
+    ) as rn
+    from Fraud_Case
+)
+select Case_ID, Scam_Type_ID, Amount_Lost
+from RankedCases
+where rn = 1;
+
+--313
+with RankedCases as (
+    select *, row_number() over (
+        partition by Location_ID order by Amount_Lost desc, Case_ID
+    ) as rn
+    from Fraud_Case
+)
+select Case_ID, Location_ID, Amount_Lost
+from RankedCases
+where rn <= 3;
+
+--314
+with RankedRisk as (
+    select *, row_number() over (
+        partition by Risk_Level order by Score desc, Risk_ID
+    ) as rn
+    from Risk_Score
+)
+select Risk_ID, Case_ID, Risk_Level, Score
+from RankedRisk
+where rn <= 2;
+
+--315
+select Investigation_ID, Case_ID, Start_Date,
+       row_number() over (
+           partition by Case_ID order by Start_Date, Investigation_ID
+       ) as Investigation_Sequence
+from Investigation;
+
+--316
+select Alert_ID, Case_ID, Created_At,
+       row_number() over (
+           partition by Case_ID order by Created_At, Alert_ID
+       ) as Alert_Sequence
+from Alert;
+
+--317
+select Evidence_ID, Case_ID, File_Name,
+       count(*) over (partition by Case_ID) as Evidence_Count
+from Digital_Evidence;
+
+--318
+select Alert_ID, Assigned_To, Severity,
+       count(*) over (partition by Assigned_To) as Assigned_Alert_Count
+from Alert
+where Assigned_To is not null;
+
+--319
+select Recovery_ID, Case_ID, Recovered_Amount,
+       dense_rank() over (order by Recovered_Amount desc) as Recovery_Rank
+from Recovery;
+
+--320
+with Workload as (
+    select Officer_ID, count(*) as Investigation_Count
+    from Investigation
+    group by Officer_ID
+)
+select Officer_ID, Investigation_Count,
+       dense_rank() over (order by Investigation_Count desc) as Workload_Rank
+from Workload;
+
+--321
+select Indicator_ID, Indicator_Value, Risk_Weight,
+       rank() over (order by Risk_Weight desc) as Indicator_Rank
+from Scam_Indicator;
+
+--322
+with AccountCases as (
+    select Account_ID, count(*) as Case_Count
+    from Case_Suspect_Account
+    group by Account_ID
+)
+select Account_ID, Case_Count,
+       dense_rank() over (order by Case_Count desc) as Account_Rank
+from AccountCases;
+
+--323
+select Case_ID, Registered_On, Amount_Lost,
+       Amount_Lost - lag(Amount_Lost) over (
+           order by Registered_On, Case_ID
+       ) as Difference_From_Previous_Case
+from Fraud_Case;
+
+--324
+select Recovery_ID, Initiated_On, Recovered_Amount,
+       sum(Recovered_Amount) over (
+           order by Initiated_On, Recovery_ID
+       ) as Running_Recovery
+from Recovery;
+
+--325
+select Recovery_ID, Case_ID, Recovered_Amount,
+       100.0 * Recovered_Amount /
+       nullif(sum(Recovered_Amount) over (partition by Case_ID), 0) as Case_Recovery_Percent
+from Recovery;
+
+--326
+with RankedCases as (
+    select Case_ID, Case_Number, Amount_Lost,
+           row_number() over (order by Amount_Lost desc, Case_ID) as rn
+    from Fraud_Case
+)
+select Case_ID, Case_Number, Amount_Lost
+from RankedCases
+where rn <= 10;
+
+--327
+with CurrentRisk as (
+    select Case_ID, Score, Risk_Level
+    from Risk_Score
+    where Is_Current = 1
+)
+select fc.Case_Number, cr.Score, cr.Risk_Level
+from Fraud_Case fc
+join CurrentRisk cr on cr.Case_ID = fc.Case_ID;
+
+--328
+with Losses as (
+    select Case_ID, Currency, Amount_Lost
+    from Fraud_Case
+),
+Recoveries as (
+    select Case_ID, Currency, sum(Recovered_Amount) as Recovered
+    from Recovery
+    group by Case_ID, Currency
+)
+select l.Case_ID, l.Currency, l.Amount_Lost,
+       coalesce(r.Recovered, 0) as Recovered
+from Losses l
+left join Recoveries r
+  on r.Case_ID = l.Case_ID and r.Currency = l.Currency;
+
+ --329
+ select fc.Case_ID, l.District, fc.Amount_Lost,
+       row_number() over (
+           partition by l.District order by fc.Amount_Lost desc, fc.Case_ID
+       ) as District_Rank
+from Fraud_Case fc
+join Location l on l.Location_ID = fc.Location_ID;
+
+--330
+with TypeLoss as (
+    select Scam_Type_ID, Currency, sum(Amount_Lost) as Total_Loss
+    from Fraud_Case
+    group by Scam_Type_ID, Currency
+)
+select TypeLoss.*,
+       dense_rank() over (
+           partition by Currency order by Total_Loss desc
+       ) as Loss_Rank
+from TypeLoss;
+
+--331
+select Risk_ID, Case_ID, Amount_Factor,
+       avg(Amount_Factor) over () as Average_Amount_Factor
+from Risk_Score
+where Is_Current = 1;
+
+--332
+select Alert_ID, Severity,
+       rank() over (
+           order by case Severity
+               when 'Critical' then 1
+               when 'High' then 2
+               when 'Medium' then 3
+               else 4
+           end
+       ) as Severity_Rank
+from Alert;
+
+--333
+select Case_ID, Case_Number, Priority,
+       rank() over (
+           order by case Priority
+               when 'Critical' then 1
+               when 'High' then 2
+               when 'Medium' then 3
+               when 'Low' then 4
+               else 5
+           end, Amount_Lost desc
+       ) as Priority_Rank
+from Fraud_Case;
+
+--334
+select Investigation_ID, Start_Date,
+       dense_rank() over (order by Start_Date desc) as Start_Date_Rank
+from Investigation;
+
+--335
+select Evidence_ID, Uploaded_At, File_Size_KB,
+       File_Size_KB - lag(File_Size_KB) over (
+           order by Uploaded_At, Evidence_ID
+       ) as Size_Change_KB
+from Digital_Evidence;
+
+--336
+select Recovery_ID, Case_ID, Initiated_On,
+       lead(Initiated_On) over (
+           partition by Case_ID order by Initiated_On, Recovery_ID
+       ) as Next_Recovery_Initiated
+from Recovery;
+
+--337
+select Investigation_ID, Case_ID, Start_Date, End_Date,
+       datediff(day, Start_Date, End_Date) as Duration_Days
+from Investigation
+where End_Date is not null;
+
+--338
+select Case_ID, Case_Number, Registered_On, Closed_On,
+       datediff(day, Registered_On, Closed_On) as Days_To_Close
+from Fraud_Case
+where Closed_On is not null;
+
+--339
+select Report_ID, Report_Number, Incident_Date, Report_Date,
+       datediff(day, Incident_Date, Report_Date) as Reporting_Delay_Days
+from Report;
+
+--340
+select Recovery_ID, Initiated_On, Completed_On,
+       datediff(day, Initiated_On, Completed_On) as Recovery_Duration_Days
+from Recovery
+where Completed_On is not null;
+
+--341
+select fc.Case_ID, fc.Case_Number, fc.Amount_Lost, rs.Score, rs.Risk_Level
+from Fraud_Case fc
+join Risk_Score rs on rs.Case_ID = fc.Case_ID
+where rs.Is_Current = 1
+  and rs.Risk_Level in ('High', 'Critical')
+  and fc.Amount_Lost > 50000;
+
+ --342
+ select t.To_Account_ID, count(distinct t.Case_ID) as Case_Count,
+       sum(t.Amount) as Total_Received
+from [Transaction] t
+group by t.To_Account_ID
+having count(distinct t.Case_ID) > 1;
+
+--343
+select left(Reference_No, 8) as Reference_Prefix, count(*) as Txn_Count
+from [Transaction]
+group by left(Reference_No, 8);
+
+--344
+select IP_Address, count(*) as Txn_Count, count(distinct Case_ID) as Case_Count
+from [Transaction]
+where IP_Address is not null
+group by IP_Address
+having count(*) > 1;
+
+--345
+select Source_Bank, Currency, count(*) as Txn_Count, sum(Amount) as Total_Amount
+from [Transaction]
+where Source_Bank is not null
+group by Source_Bank, Currency;
+
+--346
+select To_Account_ID, count(*) as High_Value_Count, sum(Amount) as High_Value_Total
+from [Transaction]
+where Amount > 25000
+group by To_Account_ID;
+
+--347
+select To_Account_ID, count(*) as Failed_Count, sum(Amount) as Failed_Amount
+from [Transaction]
+where Status = 'Failed'
+group by To_Account_ID;
+
+--348
+select Currency, count(*) as Reversed_Count, sum(Amount) as Reversed_Amount
+from [Transaction]
+where Status = 'Reversed'
+group by Currency;
+
+--349
+select t.Transaction_ID, t.Case_ID, t.Amount, sa.Account_ID, sa.Bank_Name
+from [Transaction] t
+join Suspect_Account sa on sa.Account_ID = t.To_Account_ID
+where t.Status = 'On Hold';
+
+--350
+select sa.Account_ID, sa.Bank_Name, t.Currency,
+       count(t.Transaction_ID) as Txn_Count, sum(t.Amount) as Txn_Total
+from Suspect_Account sa
+join [Transaction] t on t.To_Account_ID = sa.Account_ID
+where sa.Account_Status = 'Frozen'
+group by sa.Account_ID, sa.Bank_Name, t.Currency;
+
+--351
+select sa.Account_ID, sa.Bank_Name, t.Currency,
+       count(t.Transaction_ID) as Txn_Count, sum(t.Amount) as Total_Received
+from Suspect_Account sa
+join [Transaction] t on t.To_Account_ID = sa.Account_ID
+where sa.Is_Mule_Account = 1
+group by sa.Account_ID, sa.Bank_Name, t.Currency;
+
+--352
+select distinct sa.Account_ID, sa.Bank_Name, si.Indicator_Value
+from Suspect_Account sa
+join Scammer_Indicator sci on sci.Scammer_ID = sa.Scammer_ID
+join Scam_Indicator si on si.Indicator_ID = sci.Indicator_ID
+where si.Is_Blacklisted = 1;
+
+--353
+select Indicator_ID, count(distinct Scammer_ID) as Scammer_Count
+from Scammer_Indicator
+group by Indicator_ID
+having count(distinct Scammer_ID) > 1;
+
+--354
+select Scammer_ID, count(*) as Account_Count
+from Suspect_Account
+where Scammer_ID is not null
+group by Scammer_ID
+having count(*) > 1;
+
+--355
+select Case_ID, count(*) as Indicator_Count
+from Case_Scam_Indicator
+group by Case_ID
+having count(*) > 1;
+
+--356
+select Case_ID, count(*) as Method_Count
+from Case_Scam_Method
+group by Case_ID
+having count(*) > 1;
+
+--357
+select Case_ID, count(*) as Account_Count
+from Case_Suspect_Account
+group by Case_ID
+having count(*) > 1;
+
+--358
+select Case_ID, Indicator_ID, Confidence_Pct
+from Case_Scam_Indicator
+where Is_Verified = 1 and Confidence_Pct >= 80;
+
+--359
+select Scammer_ID, Indicator_ID, Relationship_Type, Confidence_Pct
+from Scammer_Indicator
+where Is_Verified = 1 and Confidence_Pct >= 80;
+
+--360
+select Case_ID, count(*) as Alert_Count
+from Alert
+group by Case_ID
+having count(*) > 1;
+
+--361
+select Case_ID, count(*) as Investigation_Count
+from Investigation
+group by Case_ID
+having count(*) > 1;
+
+--362
+select Case_ID, count(*) as Evidence_Count
+from Digital_Evidence
+group by Case_ID
+having count(*) >= 3;
+
+--363
+select Case_A_ID as Case_ID from Case_Relation
+union
+select Case_B_ID as Case_ID from Case_Relation;
+
+--364
+select Relation_ID, Case_A_ID, Case_B_ID, Relation_Type, Similarity_Score
+from Case_Relation
+where Is_Verified = 1;
+
+--365
+select Relation_ID, Case_A_ID, Case_B_ID, Relation_Type, Similarity_Score
+from Case_Relation
+where Similarity_Score >= 80;
+
+--366
+select Case_A_ID, Case_B_ID, Common_Account_ID, Similarity_Score
+from Case_Relation
+where Relation_Type = 'Same Account';
+
+--367
+select Case_A_ID, Case_B_ID, Common_Indicator_ID, Similarity_Score
+from Case_Relation
+where Relation_Type = 'Same Indicator';
+
+--368
+select Relation_ID, Case_A_ID, Case_B_ID, Similarity_Score
+from Case_Relation
+where Relation_Type = 'Same Scammer';
+
+--369
+select Relation_ID, Case_A_ID, Case_B_ID, Similarity_Score
+from Case_Relation
+where Relation_Type = 'Same Method';
+
+--370
+select Relation_ID, Case_A_ID, Case_B_ID, Similarity_Score
+from Case_Relation
+where Relation_Type = 'Same Gang';
+
+--371
+select distinct fc.Case_ID, fc.Case_Number, rs.Score, de.Evidence_ID
+from Fraud_Case fc
+join Risk_Score rs on rs.Case_ID = fc.Case_ID
+join Digital_Evidence de on de.Case_ID = fc.Case_ID
+where rs.Is_Current = 1
+  and rs.Risk_Level = 'Critical'
+  and de.Is_Verified = 0;
+
+ --372
+ select fc.Case_Number, fc.Amount_Lost, r.Recovered_Amount, r.Status
+from Fraud_Case fc
+join Recovery r on r.Case_ID = fc.Case_ID
+where fc.Amount_Lost > 50000
+  and r.Status in ('Initiated', 'Partial');
+
+  --373
+  select fc.Case_ID, fc.Case_Number, fc.Currency, fc.Amount_Lost,
+       coalesce(x.Recovered_Total, 0) as Recovered_Total
+from Fraud_Case fc
+left join (
+    select Case_ID, Currency, sum(Recovered_Amount) as Recovered_Total
+    from Recovery
+    group by Case_ID, Currency
+) x on x.Case_ID = fc.Case_ID and x.Currency = fc.Currency
+where coalesce(x.Recovered_Total, 0) < fc.Amount_Lost;
+
+--374
+select fc.Case_ID, fc.Case_Number, fc.Currency, fc.Amount_Lost,
+       fc.Amount_Lost - coalesce(x.Recovered_Total, 0) as Remaining_Loss
+from Fraud_Case fc
+left join (
+    select Case_ID, Currency, sum(Recovered_Amount) as Recovered_Total
+    from Recovery
+    group by Case_ID, Currency
+) x on x.Case_ID = fc.Case_ID and x.Currency = fc.Currency;
+
+--375
+select fc.Case_ID, fc.Case_Number, fc.Currency,
+       100.0 * coalesce(x.Recovered_Total, 0) /
+       nullif(fc.Amount_Lost, 0) as Recovery_Percent
+from Fraud_Case fc
+left join (
+    select Case_ID, Currency, sum(Recovered_Amount) as Recovered_Total
+    from Recovery
+    group by Case_ID, Currency
+) x on x.Case_ID = fc.Case_ID and x.Currency = fc.Currency;
+
+--376
+select To_Account_ID, Case_ID, count(*) as Txn_Count, sum(Amount) as Total_Amount
+from [Transaction]
+group by To_Account_ID, Case_ID
+having count(*) > 1;
+
+--377
+select To_Account_ID, count(distinct cast(Transaction_Date as date)) as Active_Days
+from [Transaction]
+group by To_Account_ID
+having count(distinct cast(Transaction_Date as date)) > 1;
+
+--378
+select Case_ID, count(distinct Source_Bank) as Source_Bank_Count
+from [Transaction]
+where Source_Bank is not null
+group by Case_ID
+having count(distinct Source_Bank) > 1;
+
+--379
+select Case_ID, count(distinct Transaction_Type) as Transaction_Type_Count
+from [Transaction]
+group by Case_ID
+having count(distinct Transaction_Type) > 1;
+
+--380
+select Case_ID, Score, Amount_Factor, Repeat_Pattern_Factor,
+       Indicator_Match_Factor, Victim_Vulnerability_Factor
+from Risk_Score
+where Is_Current = 1 and Score >= 70;
+
+--381
+select Case_ID, Score, Repeat_Pattern_Factor, Risk_Level
+from Risk_Score
+where Is_Current = 1 and Repeat_Pattern_Factor >= 50;
+
+--382
+select Case_ID, Score, Indicator_Match_Factor, Risk_Level
+from Risk_Score
+where Is_Current = 1 and Indicator_Match_Factor >= 50;
+
+--383
+select Case_ID, Score, Victim_Vulnerability_Factor, Risk_Level
+from Risk_Score
+where Is_Current = 1 and Victim_Vulnerability_Factor >= 50;
+
+--384
+select Case_ID, Score, Risk_Level, Assessed_By, Assessment_Date
+from Risk_Score
+where Assessment_Type = 'Manual'
+  and Is_Current = 1
+  and Risk_Level in ('High', 'Critical');
+
+ --385
+ select Case_ID, Score, Risk_Level, Model_Version
+from Risk_Score
+where Assessment_Type = 'Auto'
+  and Is_Current = 1
+  and Risk_Level in ('High', 'Critical');
+
+  --386
+  select Alert_ID, Case_ID, Severity, Status, Created_At
+from Alert
+where Severity in ('High', 'Critical')
+  and Status in ('New', 'Acknowledged');
+
+  --387
+  select Alert_ID, Case_ID, Alert_Type, Severity, Resolution_Notes
+from Alert
+where Status = 'False Positive';
+
+--388
+select Alert_ID, Case_ID, Alert_Type, Resolved_At, Resolution_Notes
+from Alert
+where Status = 'Resolved' and Resolution_Notes is not null;
+
+--389
+select Investigation_ID, Case_ID, Start_Date, End_Date,
+       datediff(day, Start_Date, End_Date) as Duration_Days
+from Investigation
+where End_Date is not null
+  and datediff(day, Start_Date, End_Date) >= 30;
+
+ --390
+ select Report_ID, Report_Number, Incident_Date, Report_Date,
+       datediff(day, Incident_Date, Report_Date) as Delay_Days
+from Report
+where Incident_Date is not null
+  and datediff(day, Incident_Date, Report_Date) > 7;
+
+  --391
+  select Evidence_ID, Case_ID, Evidence_Type, File_Name, File_Size_KB
+from Digital_Evidence
+where File_Size_KB > 1000;
+
+--392
+select Evidence_ID, File_Name, File_Extension, File_Hash, Uploaded_At
+from Digital_Evidence
+order by Uploaded_At desc;
+
+--393
+select Evidence_ID, Case_ID, Evidence_Type, Collected_On
+from Digital_Evidence
+where Collected_On is not null and Is_Verified = 0;
+
+--394
+select Evidence_ID, Case_ID, File_Name, Source, Is_Confidential
+from Digital_Evidence
+where Source = 'Public' and Is_Confidential = 1;
+
+--395
+select Payment_Method_ID, Method_Name, Dispute_Window_Days, Is_Reversible
+from Payment_Method
+where Dispute_Window_Days <= 7;
+
+--396
+select Payment_Method_ID, Method_Name, Provider, Requires_OTP
+from Payment_Method
+where Requires_OTP = 1;
+
+--397
+select Payment_Method_ID, Method_Name, Per_Txn_Limit, Daily_Limit
+from Payment_Method
+where Per_Txn_Limit > 50000;
+
+--398
+select Method_ID, Method_Name, Detection_Difficulty, Countermeasure
+from Scam_Method
+where Detection_Difficulty = 'High';
+
+--399
+select Method_ID, Method_Name, Typical_Duration_Minutes
+from Scam_Method
+order by Typical_Duration_Minutes desc;
+
+--400
+select Scam_Type_ID, Type_Name, Risk_Level, Avg_Loss_Estimate
+from Scam_Type
+where Risk_Level in ('High', 'Critical')
+order by Avg_Loss_Estimate desc;
+
+--401
+select Indicator_Value, count(*) as Value_Count
+from Scam_Indicator
+group by Indicator_Value
+having count(*) > 1;
+
+--402
+select Indicator_ID, Indicator_Value, Risk_Weight, Verified_At
+from Scam_Indicator
+where Is_Suspicious = 1 and Verified_At is null;
+
+--403
+select Indicator_ID, Indicator_Value, Is_Blacklisted, Blacklisted_On
+from Scam_Indicator
+where Is_Blacklisted = 1 and Blacklisted_On is null;
+
+--404
+select Account_ID, Bank_Name, Account_Status, Frozen_On
+from Suspect_Account
+where Account_Status = 'Frozen' and Frozen_On is null;
+
+--405
+select Recovery_ID, Case_ID, Status, Completed_On
+from Recovery
+where Status = 'Completed' and Completed_On is null;
+
+--406
+select Alert_ID, Case_ID, Status, Resolved_At
+from Alert
+where Status = 'Resolved' and Resolved_At is null;
+
+--407
+select Case_ID, Case_Number, Closed_On, Closure_Remarks
+from Fraud_Case
+where Closed_On is not null and Closure_Remarks is null;
+
+--408
+select Report_ID, Report_Number, Is_Duplicate, Remarks
+from Report
+where Is_Duplicate = 1;
+
+--409
+select Relation_ID, Case_A_ID, Case_B_ID, Relation_Type, Similarity_Score
+from Case_Relation
+where Is_Verified = 0;
+
+--410
+select Recovery_ID, Case_ID, Recovered_Amount, Status, Initiated_On
+from Recovery
+where Status in ('Initiated', 'Partial');
+
+--411
+select
+    (select count(*) from Fraud_Case) as Total_Cases,
+    (select count(*) from Fraud_Case where Amount_Lost > 50000) as High_Loss_Cases,
+    (select count(*) from Fraud_Case where Closed_On is null) as Cases_Not_Closed;
+
+--412
+select
+    count(*) as Total_Transactions,
+    sum(case when Status = 'Success' then 1 else 0 end) as Successful_Count,
+    sum(case when Status = 'Failed' then 1 else 0 end) as Failed_Count,
+    sum(case when Status = 'Reversed' then 1 else 0 end) as Reversed_Count
+from [Transaction];
+
+--413
+select
+    count(*) as Total_Alerts,
+    sum(case when Status in ('New', 'Acknowledged') then 1 else 0 end) as Unresolved_Alerts,
+    sum(case when Severity = 'Critical' then 1 else 0 end) as Critical_Alerts
+from Alert;
+
+--414
+select Currency,
+       sum(Recovered_Amount) as Total_Recovered,
+       sum(case when Status = 'Completed' then 1 else 0 end) as Completed_Count
+from Recovery
+group by Currency;
+
+--415
+select
+    count(*) as Current_Assessments,
+    sum(case when Risk_Level = 'Critical' then 1 else 0 end) as Critical_Count,
+    sum(case when Risk_Level = 'High' then 1 else 0 end) as High_Count,
+    sum(case when Risk_Level = 'Medium' then 1 else 0 end) as Medium_Count,
+    sum(case when Risk_Level = 'Low' then 1 else 0 end) as Low_Count
+from Risk_Score
+where Is_Current = 1;
+
+--416
+select
+    count(*) as Total_Victims,
+    sum(case when Consent_To_Share_Data = 1 then 1 else 0 end) as Consented_Victims,
+    sum(case when Is_Identity_Verified = 1 then 1 else 0 end) as Verified_Victims
+from Victim;
+
+--417
+select State,
+       count(*) as Location_Count,
+       sum(case when Is_High_Risk_Zone = 1 then 1 else 0 end) as High_Risk_Locations
+from Location
+group by State;
+
+--418
+select Category,
+       count(*) as Method_Count,
+       sum(case when Uses_Social_Engineering = 1 then 1 else 0 end) as Social_Engineering_Count,
+       sum(case when Uses_Malware = 1 then 1 else 0 end) as Malware_Count
+from Scam_Method
+group by Category;
+
+--419
+select Category,
+       count(*) as Method_Count,
+       sum(case when Is_Reversible = 1 then 1 else 0 end) as Reversible_Count,
+       sum(case when Requires_OTP = 1 then 1 else 0 end) as Otp_Required_Count
+from Payment_Method
+group by Category;
+
+--420
+select Evidence_Type,
+       count(*) as Total_Count,
+       sum(case when Is_Verified = 1 then 1 else 0 end) as Verified_Count,
+       sum(case when Is_Verified = 0 then 1 else 0 end) as Unverified_Count
+from Digital_Evidence
+group by Evidence_Type;
+
+--421
+with RecoveryByCase as (
+    select Case_ID, Currency, sum(Recovered_Amount) as Recovered_Total
+    from Recovery
+    group by Case_ID, Currency
+)
+select fc.Case_ID, fc.Case_Number, fc.Currency, fc.Amount_Lost,
+       coalesce(r.Recovered_Total, 0) as Recovered_Total,
+       fc.Amount_Lost - coalesce(r.Recovered_Total, 0) as Remaining_Amount
+from Fraud_Case fc
+left join RecoveryByCase r
+  on r.Case_ID = fc.Case_ID and r.Currency = fc.Currency;
+
+  --422
+  select st.Type_Name, fc.Currency,
+       count(*) as Case_Count,
+       sum(fc.Amount_Lost) as Total_Loss,
+       avg(fc.Amount_Lost) as Average_Loss
+from Fraud_Case fc
+join Scam_Type st on st.Scam_Type_ID = fc.Scam_Type_ID
+group by st.Type_Name, fc.Currency;
+
+--423
+select l.State, l.District, fc.Currency,
+       count(fc.Case_ID) as Case_Count,
+       sum(fc.Amount_Lost) as Total_Loss
+from Location l
+join Fraud_Case fc on fc.Location_ID = l.Location_ID
+group by l.State, l.District, fc.Currency;
+
+--424
+select o.Full_Name, i.Status, count(*) as Investigation_Count
+from Officer o
+join Investigation i on i.Officer_ID = o.Officer_ID
+group by o.Full_Name, i.Status;
+
+--425
+select Alert_ID, Case_ID, Created_At, Acknowledged_At,
+       datediff(minute, Created_At, Acknowledged_At) as Minutes_To_Acknowledge
+from Alert
+where Acknowledged_At is not null;
+
+--426
+select Alert_ID, Case_ID, Created_At, Resolved_At,
+       datediff(hour, Created_At, Resolved_At) as Hours_To_Resolve
+from Alert
+where Resolved_At is not null;
+
+--427
+select fc.Case_Number, cs.Status_Name, fc.Registered_On, fc.Closed_On,
+       datediff(day, fc.Registered_On, fc.Closed_On) as Days_To_Close
+from Fraud_Case fc
+join Case_Status cs on cs.Status_ID = fc.Status_ID
+where fc.Closed_On is not null;
+
+--428
+select Investigation_ID, Case_ID, Start_Date,
+       datediff(day, Start_Date, cast(getdate() as date)) as Open_Days
+from Investigation
+where End_Date is null;
+
+--429
+select Recovery_ID, Case_ID, Initiated_On, Completed_On,
+       datediff(day, Initiated_On, Completed_On) as Recovery_Days
+from Recovery
+where Completed_On is not null;
+
+--430
+select Report_ID, Report_Number, Report_Date, Acknowledged_At,
+       datediff(hour, cast(Report_Date as datetime), Acknowledged_At) as Acknowledge_Delay_Hours
+from Report
+where Acknowledged_At is not null;
+
+--431
+select year(Report_Date) as Report_Year,
+       month(Report_Date) as Report_Month,
+       count(*) as Report_Count
+from Report
+group by year(Report_Date), month(Report_Date)
+order by Report_Year, Report_Month;
+
+--432
+select year(Registered_On) as Reg_Year,
+       month(Registered_On) as Reg_Month,
+       Currency,
+       count(*) as Case_Count,
+       sum(Amount_Lost) as Total_Loss
+from Fraud_Case
+group by year(Registered_On), month(Registered_On), Currency
+order by Reg_Year, Reg_Month;
+
+--433
+select year(Transaction_Date) as Txn_Year,
+       month(Transaction_Date) as Txn_Month,
+       Currency,
+       count(*) as Txn_Count,
+       sum(Amount) as Total_Amount
+from [Transaction]
+group by year(Transaction_Date), month(Transaction_Date), Currency
+order by Txn_Year, Txn_Month;
+
+--434
+select year(Initiated_On) as Recovery_Year,
+       month(Initiated_On) as Recovery_Month,
+       Currency,
+       sum(Recovered_Amount) as Total_Recovered
+from Recovery
+group by year(Initiated_On), month(Initiated_On), Currency
+order by Recovery_Year, Recovery_Month;
+
+--435
+select year(Created_At) as Alert_Year,
+       month(Created_At) as Alert_Month,
+       count(*) as Alert_Count
+from Alert
+group by year(Created_At), month(Created_At)
+order by Alert_Year, Alert_Month;
+
+--436
+select year(Uploaded_At) as Upload_Year,
+       month(Uploaded_At) as Upload_Month,
+       count(*) as File_Count,
+       sum(File_Size_KB) as Total_Size_KB
+from Digital_Evidence
+group by year(Uploaded_At), month(Uploaded_At)
+order by Upload_Year, Upload_Month;
+
+--437
+select year(Start_Date) as Start_Year,
+       month(Start_Date) as Start_Month,
+       count(*) as Investigation_Count
+from Investigation
+group by year(Start_Date), month(Start_Date)
+order by Start_Year, Start_Month;
+
+--438
+select Trend_Indicator, Category, count(*) as Scam_Type_Count
+from Scam_Type
+group by Trend_Indicator, Category
+order by Scam_Type_Count desc;
+
+--439
+select Category, Typical_Target_Group, count(*) as Scam_Type_Count
+from Scam_Type
+group by Category, Typical_Target_Group
+order by Category, Scam_Type_Count desc;
+
+--440
+select Risk_Level, avg(Avg_Loss_Estimate) as Average_Estimated_Loss
+from Scam_Type
+group by Risk_Level;
+
+--441
+select Threat_Level, count(*) as Scammer_Count
+from Scammer_Profile
+group by Threat_Level;
+
+--442
+select Status, count(*) as Profile_Count
+from Scammer_Profile
+group by Status;
+
+--443
+select Risk_Level, Account_Status, count(*) as Account_Count
+from Suspect_Account
+group by Risk_Level, Account_Status;
+
+--444
+select
+    count(*) as Total_Accounts,
+    sum(case when Is_Mule_Account = 1 then 1 else 0 end) as Mule_Accounts,
+    100.0 * sum(case when Is_Mule_Account = 1 then 1 else 0 end)
+        / nullif(count(*), 0) as Mule_Percent
+from Suspect_Account;
+
+--445
+select
+    count(*) as Total_Evidence,
+    sum(case when Is_Verified = 1 then 1 else 0 end) as Verified_Count,
+    100.0 * sum(case when Is_Verified = 1 then 1 else 0 end)
+        / nullif(count(*), 0) as Verified_Percent
+from Digital_Evidence;
+
+--446
+select
+    count(*) as Total_Recoveries,
+    sum(case when Status = 'Completed' then 1 else 0 end) as Completed_Count,
+    100.0 * sum(case when Status = 'Completed' then 1 else 0 end)
+        / nullif(count(*), 0) as Completion_Percent
+from Recovery;
+
+--447
+select
+    count(*) as Total_Alerts,
+    sum(case when Status = 'False Positive' then 1 else 0 end) as False_Positive_Count,
+    100.0 * sum(case when Status = 'False Positive' then 1 else 0 end)
+        / nullif(count(*), 0) as False_Positive_Percent
+from Alert;
+
+--448
+select
+    count(*) as Total_Transactions,
+    sum(case when Status = 'Success' then 1 else 0 end) as Success_Count,
+    100.0 * sum(case when Status = 'Success' then 1 else 0 end)
+        / nullif(count(*), 0) as Success_Percent
+from [Transaction];
+
+--449
+select
+    count(*) as Total_Reports,
+    sum(case when Is_Duplicate = 1 then 1 else 0 end) as Duplicate_Count,
+    100.0 * sum(case when Is_Duplicate = 1 then 1 else 0 end)
+        / nullif(count(*), 0) as Duplicate_Percent
+from Report;
+
+--450
+select Model_Version, Risk_Level, count(*) as Assessment_Count
+from Risk_Score
+where Is_Current = 1
+group by Model_Version, Risk_Level;
+
+--451
+select Case_ID, Score,
+       case
+           when Score >= 80 then 'Very High'
+           when Score >= 60 then 'High'
+           when Score >= 40 then 'Medium'
+           else 'Low'
+       end as Score_Band
+from Risk_Score
+where Is_Current = 1;
+
+--452
+select Case_ID, Amount_Lost,
+       case
+           when Amount_Lost >= 100000 then 'Large'
+           when Amount_Lost >= 25000 then 'Medium'
+           else 'Small'
+       end as Loss_Band
+from Fraud_Case;
+
+--453
+select Recovery_ID, Case_ID, Status,
+       case Status
+           when 'Completed' then 'Recovery Finished'
+           when 'Partial' then 'Partially Recovered'
+           when 'Rejected' then 'Recovery Rejected'
+           else 'Recovery In Progress'
+       end as Recovery_Outcome
+from Recovery;
+
+--454
+select Alert_ID, Case_ID, Severity, Status,
+       case
+           when Severity = 'Critical' and Status = 'New' then 'Immediate Review'
+           when Severity = 'High' and Status in ('New', 'Acknowledged') then 'Urgent Review'
+           when Status = 'Resolved' then 'Completed Review'
+           else 'Standard Review'
+       end as Review_Priority
+from Alert;
+
+--455
+select Investigation_ID, Case_ID, Start_Date, End_Date,
+       case
+           when End_Date is null then 'Open'
+           else 'Ended'
+       end as Duration_Status
+from Investigation;
+
+--456
+select Victim_ID, Full_Name,
+       case
+           when Is_Identity_Verified = 1 then 'Verified'
+           else 'Not Verified'
+       end as Identity_Status
+from Victim;
+
+--457
+select Evidence_ID, File_Name,
+       case
+           when Is_Confidential = 1 then 'Confidential'
+           else 'Non-Confidential'
+       end as Confidentiality_Status
+from Digital_Evidence;
+
+--458
+select Transaction_ID, Amount, Status,
+       case
+           when Status = 'Success' then 'Processed'
+           when Status = 'Reversed' then 'Reversed'
+           when Status = 'Failed' then 'Failed'
+           else 'Pending Review'
+       end as Transaction_Outcome
+from [Transaction];
+
+--459
+select Payment_Method_ID, Method_Name,
+       case
+           when Is_Reversible = 1 then 'Reversible'
+           else 'Not Reversible'
+       end as Reversibility
+from Payment_Method;
+
+--460
+select Method_ID, Method_Name, Uses_Malware, Uses_Social_Engineering,
+       case
+           when Uses_Malware = 1 and Uses_Social_Engineering = 1 then 'Combined Technique'
+           when Uses_Malware = 1 then 'Malware-Based'
+           when Uses_Social_Engineering = 1 then 'Social-Engineering-Based'
+           else 'Other Technique'
+       end as Technique_Group
+from Scam_Method;
+
+--461
+select distinct Category
+from Scam_Type
+order by Category;
+
+--462
+select Case_ID from Fraud_Case
+union
+select Case_ID from Case_Timeline;
+
+--463
+select Case_ID from Fraud_Case
+union all
+select Case_ID from Case_Timeline;
+
+--464
+select Case_ID from Fraud_Case
+intersect
+select Case_ID from Case_Timeline;
+
+--465
+select Case_ID from Fraud_Case
+except
+select Case_ID from Case_Timeline;
+
+--466
+select Case_Number + ' | Loss: ' +
+       cast(Amount_Lost as varchar(30)) as Case_Summary
+from Fraud_Case;
+
+--467
+select Transaction_ID, cast(Transaction_Date as date) as Transaction_Day
+from [Transaction];
+
+--468
+select Report_ID, year(Report_Date) as Report_Year,
+       month(Report_Date) as Report_Month
+from Report;
+
+--469
+select Investigation_ID, Case_ID,
+       coalesce(Remarks, 'No remarks recorded') as Display_Remarks
+from Investigation;
+
+--470
+select Recovery_ID, Case_ID,
+       coalesce(convert(varchar(10), Recovery_Date, 23), 'Not recorded') as Recovery_Date_Display
+from Recovery;
+
+--471
+select Case_ID, Case_Number, Description, Closure_Remarks
+from Fraud_Case
+where Description is null or Closure_Remarks is null;
+
+--472
+select Report_ID, Report_Number, Acknowledged_By, Acknowledged_At
+from Report
+where Acknowledged_At is null;
+
+--473
+select Case_ID, Case_Number, Closed_On, Closure_Remarks
+from Fraud_Case
+where Closed_On is null and Closure_Remarks is not null;
+
+--474
+select Risk_ID, Case_ID, Score, Risk_Level
+from Risk_Score
+where Is_Current = 1
+  and (
+      (Score >= 80 and Risk_Level not in ('High', 'Critical'))
+      or (Score < 40 and Risk_Level = 'Critical')
+  );
+
+  --465
+  with TransactionTotals as (
+    select Case_ID, Currency, sum(Amount) as Total_Transaction_Amount
+    from [Transaction]
+    group by Case_ID, Currency
+)
+select fc.Case_Number, fc.Currency, fc.Amount_Lost,
+       coalesce(tt.Total_Transaction_Amount, 0) as Total_Transaction_Amount
+from Fraud_Case fc
+left join TransactionTotals tt
+  on tt.Case_ID = fc.Case_ID and tt.Currency = fc.Currency;
+
+  --476
+  select Case_ID, count(distinct Alert_Type) as Different_Alert_Types
+from Alert
+group by Case_ID
+having count(distinct Alert_Type) > 1;
+
+--477
+select Case_ID, count(distinct Recovery_Method) as Recovery_Method_Count
+from Recovery
+group by Case_ID
+having count(distinct Recovery_Method) > 1;
+
+--478
+select Case_ID, count(distinct Source) as Evidence_Source_Count
+from Digital_Evidence
+group by Case_ID
+having count(distinct Source) > 1;
+
+--479
+select fc.Case_ID, fc.Case_Number, fc.Priority
+from Fraud_Case fc
+where fc.Priority = 'High'
+  and not exists (
+      select 1 from Investigation i
+      where i.Case_ID = fc.Case_ID
+  );
+
+  --480
+  select fc.Case_ID, fc.Case_Number
+from Fraud_Case fc
+where not exists (
+    select 1 from Risk_Score rs
+    where rs.Case_ID = fc.Case_ID and rs.Is_Current = 1
+);
+
+--481
+select
+    (select isnull(max(Alert_ID), 0) + 1 from Alert) as Proposed_Alert_ID,
+    (select min(Case_ID) from Fraud_Case) as Proposed_Case_ID,
+    'Pattern Match' as Alert_Type,
+    'Medium' as Severity;
+
+--482
+begin transaction;
+
+insert into Alert (
+    Alert_ID, Case_ID, Alert_Type, Severity, Title, Message,
+    Triggered_By, Status, Created_At
+)
+select
+    (select isnull(max(Alert_ID), 0) + 1 from Alert),
+    (select min(Case_ID) from Fraud_Case),
+    'Pattern Match', 'Medium',
+    'SQL Practice Test Alert',
+    'Temporary alert created for SQL practice only.',
+    'Officer', 'New', getdate()
+where exists (select 1 from Fraud_Case);
+
+select * from Alert where Title = 'SQL Practice Test Alert';
+
+rollback transaction;
+
+--483
+select Report_ID, Report_Number, Remarks
+from Report
+where Report_ID = 1;
+
+--484
+begin transaction;
+
+update Report
+set Remarks = 'Temporary SQL practice update'
+output inserted.Report_ID, inserted.Remarks
+where Report_ID = 1;
+
+rollback transaction;
+
+--485
+select Alert_ID, Case_ID, Status, Updated_At
+from Alert
+where Alert_ID = 1;
+
+--486
+begin transaction;
+
+update Alert
+set Status = 'Acknowledged',
+    Acknowledged_At = getdate(),
+    Updated_At = getdate()
+output inserted.Alert_ID, inserted.Status, inserted.Acknowledged_At
+where Alert_ID = 1
+  and Status = 'New';
+
+rollback transaction;
+
+--487
+select Risk_ID, Case_ID, Score, Risk_Level, Reason
+from Risk_Score
+where Risk_ID = 1;
+
+--488
+begin transaction;
+
+update Risk_Score
+set Reason = 'Temporary SQL practice note'
+output inserted.Risk_ID, inserted.Case_ID, inserted.Reason
+where Risk_ID = 1;
+
+rollback transaction;
+
+--489
+select Timeline_ID, Case_ID, Event_Type, Event_Title
+from Case_Timeline
+where Timeline_ID = 100;
+
+--490
+begin transaction;
+
+delete from Case_Timeline
+output deleted.Timeline_ID, deleted.Case_ID, deleted.Event_Type
+where Timeline_ID = 100;
+
+rollback transaction;
+
+--491
+select Case_ID, Indicator_ID, Found_In, Confidence_Pct
+from Case_Scam_Indicator
+where Case_ID = 1 and Indicator_ID = 1;
+
+--492
+begin transaction;
+
+delete from Case_Scam_Indicator
+output deleted.Case_ID, deleted.Indicator_ID
+where Case_ID = 1 and Indicator_ID = 1;
+
+rollback transaction;
+
+--493
+select Case_ID, Method_ID, Is_Primary_Method, Confidence_Pct
+from Case_Scam_Method
+where Case_ID = 1 and Method_ID = 1;
+
+--494
+begin transaction;
+
+delete from Case_Scam_Method
+output deleted.Case_ID, deleted.Method_ID
+where Case_ID = 1 and Method_ID = 1;
+
+rollback transaction;
+
+--495
+select Recovery_ID, Case_ID, Status, Remarks
+from Recovery
+where Recovery_ID = 1;
+
+--496
+begin transaction;
+
+update Recovery
+set Remarks = 'Temporary SQL practice note'
+output inserted.Recovery_ID, inserted.Remarks
+where Recovery_ID = 1;
+
+rollback transaction;
+
+--497
+select Transaction_ID, Case_ID, Amount, Status, Description
+from [Transaction]
+where Transaction_ID = 1;
+
+--498
+begin transaction;
+
+update [Transaction]
+set Description = 'Temporary SQL practice description'
+output inserted.Transaction_ID, inserted.Description
+where Transaction_ID = 1;
+
+rollback transaction;
+
+--499
+select Recovery_ID, Case_ID, Transaction_ID, Recovered_Amount, Status
+from Recovery
+where Recovery_ID = 70;
+
+--500
+begin transaction;
+
+delete from Recovery
+output deleted.Recovery_ID, deleted.Case_ID, deleted.Recovered_Amount
+where Recovery_ID = 70;
+
+rollback transaction;
+
+
